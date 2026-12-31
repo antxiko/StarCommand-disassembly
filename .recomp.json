@@ -1,0 +1,7 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Star Command",
+  "system": "MSX",
+  "type": "decomp",
+  "status": "complete"
+}

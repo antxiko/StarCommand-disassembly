@@ -1,0 +1,9 @@
+# Notas de Star Command. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB", sin INIT ni nada mas que la direccion del programa en BASIC, 0x8012
+D 0x8010 0x8012 donde_la_firma 0xBFF0: donde esta la marca "ASCII-MSX". No lo lee nadie
+D 0x8012 0x8013 cero_del_basic El cero que el BASIC exige delante del programa
+D 0x8013 0xBECC programa El programa en BASIC: ver src/starcommand.bas
+D 0xBECC 0xBF00 variables_de_la_ultima_vez Tres variables de la ultima vez que se ejecuto antes de grabarlo, y restos de un sprite
+D 0xBF00 0xBFC0 sprites Los seis sprites: la Enterprise, la marca, los dos dibujos del torpedo, la base y el Klimzon
+D 0xBFC0 0xBFF0 restos_de_sprites Otra copia de unos trozos. No la lee nadie
+D 0xBFF0 0xC000 firma "ASCII-MSX" y siete bytes mas. No la lee nadie

@@ -1,0 +1,562 @@
+# Lo que hace cada linea del programa en BASIC. tools/listado.py lo junta con los bytes del cartucho y lo mete en src/starcommand.asm.
+#   B linea  titulo de un bloque          R linea  nombre de una rutina (lo que se llama con GOSUB)
+#   C linea o desde-hasta  comentario     V variable  que guarda
+B 4 EL ARRANQUE
+C 4 Si algo falla, a la 48000
+R 5 pide_un_numero
+C 5 El atajo a la 9000
+C 10 Decimales, menos lo que empiece por Z, K, F e I. Los nombres de los dos bandos, y los sprites
+B 30 UNA PARTIDA NUEVA
+C 30 Un numero al azar de 1 a RN, donde se pinta cada casilla y donde acaba cada barra
+C 60 "¿Cuantos Klimzon, de 30 a 300?"
+C 80 El tiempo, 1,25 por cada uno; 430 tripulantes, el escudo al 50 % y una base por cada doce
+C 110 Los ocho aparatos, sin averias, y la galaxia de 8 x 8. El 10000 quiere decir que aun no se ha visto
+C 140-150 Un sitio donde quepan de uno a cinco Klimzon sin pasar de nueve
+C 170 Los pone, y cuando no quedan, las bases
+C 180 Una por cuadrante. Van en las decenas; las estrellas, en las unidades
+C 190 Donde sale la Enterprise
+B 230 EL SENSOR CORTO
+C 230 La orden 4
+R 240 sensor_corto
+C 240 El cuadrante de 8 x 8
+C 280 Lo que hay en cada casilla: 1, la nave; 2, una estrella; 3, una base; mas de 6, un Klimzon con esa energia
+C 300 Pinta la nave, la estrella o la base
+R 320 pinta_nave
+C 320 Solo si esta donde dice
+R 330 pinta_estrella
+C 330 Un asterisco
+R 340 pinta_base
+C 340 Una B
+R 350 casilla_vacia
+C 350 Nada
+C 360 La siguiente
+B 430 UTILES
+R 430 borra_mensajes
+C 430 Las cinco lineas del medio
+R 440 borra_una_linea
+C 440 La de las preguntas
+R 450 a_la_casilla
+C 450 El cursor, donde esta la nave
+R 460 sensor_averiado
+C 460 Todo interrogaciones, menos la nave
+B 500 LA VUELTA DEL PUENTE DE MANDO
+C 500 "Demasiado"
+C 510 Los tres primeros aparatos no bajan de 25 grados
+C 530 Reparte la energia entre la nave y el escudo. Sin energia, gente o tiempo, se acabo. Cada tres decimas, si hay Klimzon, atacan ellos
+C 540 La lista de averias, o la de los Klimzon
+C 550 El sensor corto, si esta averiado
+C 560 Una averia porque si: un 2 %, y mas cuanta menos gente quede
+C 590 ¿Ya no queda ninguno?
+C 610 "¿Orden?"
+C 620 El tiempo corre aunque no se haga nada
+C 621 Un numero, o la palanca
+C 625 Elegir tambien gasta tiempo
+C 629 Espera a que suelte la tecla
+C 630 De la 1 a la 8, en rueda
+C 640 El nombre de la orden
+C 650 Si esta averiado, no
+C 670 Por si acaso
+C 690 Torpedo y faser, al combate; sensor largo, sensor corto, averias, impulso, curvatura y computadora
+B 730 EL MOTOR DE IMPULSO
+C 730 Moverse dentro del cuadrante. Con mas de 300 grados no arranca
+C 750 "¿Rumbo?", de 0 a 360: 0 es arriba y 90, a la derecha
+C 770 "¿Cuantas casillas?"
+C 780 Gasta tiempo y energia, y se calienta
+C 790 En diagonal, una mas
+C 800 La casilla de salida
+C 820 Avanza. Si se sale por arriba o por abajo, al cuadrante de al lado
+C 840 O por los lados
+C 860 ¿Hay algo delante?
+C 870 Pinta la nave
+C 880 Ha llegado
+C 890-900 Cambio de cuadrante, y sigue con lo que quedaba
+C 920 Si es una base, atraca
+C 950 Un paso atras
+C 960 "¡Peligro! ¡Parada de emergencia!"
+B 1060 LA CURVATURA
+C 1060 Ir a otro cuadrante. Con mas de 300 grados no arranca
+C 1070 "¿Rumbo?"
+C 1100 "¿Cuantos cuadrantes?"
+C 1110 "¿Velocidad?", de 1 a 15
+C 1130 Mas deprisa gasta menos tiempo y mas energia, y calienta mas
+C 1140-1150 Lo que ha costado
+C 1170 Guarda como queda este cuadrante
+C 1180 Al llegar, los dos sensores
+C 1200 Si hay Klimzon, la computadora los lista
+R 1210 salta_de_cuadrante
+C 1210 Klimzon, bases y estrellas, en un solo numero
+C 1220 El salto
+C 1230 La galaxia da la vuelta por los bordes
+R 1280 monta_el_cuadrante
+C 1280 Ya se ha visto
+C 1300 Vacia las casillas
+C 1310 Separa el numero en sus tres cifras
+C 1320 La nave
+C 1340 Los Klimzon, de 999 a 4000 de energia; uno de cada cincuenta, bastante mas
+C 1380 La base
+C 1420 Las estrellas
+C 1460 Cuantos hay de cada cosa
+R 1470 casilla_libre
+C 1470 Una al azar
+B 1490 LA COMPUTADORA
+C 1490 "¿Que hago?"
+C 1520 Las cuatro cosas
+C 1530-1560 Energia de los Klimzon, el escudo, torpedos por energia y energia de una estrella
+C 1580 La lista
+R 1590 lista_de_klimzon
+C 1590 Todas las casillas
+C 1600 Donde esta
+C 1610 Su energia. La de los muy fuertes no la dice, ni la de tres de cada cien
+C 1630 La siguiente
+C 1650 El tanto por ciento del escudo, hasta 75
+C 1680 Cada torpedo, 500 de energia
+C 1740 La orden 5
+R 1750 lista_de_averias
+C 1750 Los ocho aparatos
+C 1760 Bien, o cuanto falta para que se arregle solo
+C 1765 De los dos motores, los grados. Los lee cruzados: 9-T cambia el 6 por el 3 y el 7 por el 2, que es donde estan
+C 1770 El siguiente
+C 1780 Sin estrella no hay energia
+C 1800 "¿Cuanto tiempo?", hasta 10
+C 1810 64 por cada estrella y unidad de tiempo
+C 1820 Lo que ha ganado
+C 1860 "¡Recalentado!"
+B 1875 EL SENSOR LARGO
+C 1875 La orden 3
+R 1880 sensor_largo
+C 1880 Una decima de tiempo
+R 1890 mira_alrededor
+C 1890 Los nueve cuadrantes de alrededor
+C 1900 Dando la vuelta por los bordes
+C 1940 Quita la marca de no visto
+C 1960 El siguiente
+R 1980 pinta_la_galaxia
+C 1980 El mapa de la galaxia: tres cifras por cuadrante, o asteriscos
+C 2020 El siguiente
+C 2040 Lo mismo que hace la 1980. No llega nadie
+R 2100 cuadro_de_mandos
+C 2100-2112 Sin pasar de 9999
+C 2120 Energia, escudo, Klimzon y tripulacion
+C 2160 Tiempo, torpedos y bases
+C 2190 Rojo, si hay Klimzon; amarillo, si falta energia; azul, si hay base; si no, verde
+C 2240 Listo
+B 2250 LO QUE HACEN LOS KLIMZON
+R 2250 un_klimzon_se_mueve
+C 2250 Solo los que tengan menos de mil de energia, y solo en combate
+C 2280 Lo borra de donde estaba
+C 2290 Se lleva su energia
+C 2300 A una casilla de al lado
+C 2310 Si se sale del cuadrante, se va
+C 2320 Si esta ocupada, tambien; si no, se mueve
+C 2330 "Se mueve"
+C 2350 "¡Se va!"
+C 2360 A otro cuadrante cualquiera
+C 2370 Que deja de estar visto
+C 2380 Uno menos aqui y uno mas alli
+R 2550 llega_otro
+C 2550 De vez en cuando, y mas cuanta menos energia te quede
+C 2560 De que cuadrante viene. Debia ser TM y RM, pero pone TM dos veces: la columna es la que hubiera
+C 2580 Tiene que haber alguno, y ya visto
+C 2590 Un aviso
+C 2600 Lo pinta
+C 2610 Llega con energia nueva
+C 2620 Uno menos alli
+C 2630 "Ha salido un Klimzon en..."
+B 2910 LAS AVERIAS
+R 2910 averia
+C 2910 Un aparato, y de una a seis unidades de tiempo. La lista de averias no se estropea: le toca a la computadora
+C 2930 Si ya estaba, nada
+R 2950 dice_la_averia
+C 2950-2960 "... esta averiado", y cuanto le queda
+R 2965 fondo_del_sector
+C 2965 El cuadro del combate, negro, o rojo si falla el sensor corto
+R 2970 seno_y_coseno
+C 2970 Un REM: aqui se entra a veces
+R 2980 seno_y_coseno_2
+C 2980 Del rumbo en grados
+R 3010 atraca
+C 3010 Un REM
+R 3030 atraca_en_combate
+C 3030 Unas notas
+C 3040 Enfria los tres primeros
+C 3050 La base se gasta: una menos
+R 3052 llena_el_deposito
+C 3052 9000 de energia, 9000 de escudo y veinte torpedos
+R 3060 hacia_la_nave
+C 3060-3110 Cuanto avanza un torpedo suyo en cada paso, de sexto en sexto de casilla
+B 3120 EL FINAL
+C 3120-3123 La marcha funebre
+C 3140 "¡Enterprise destruida!"
+C 3250-3255 La musica de haber ganado
+C 3350 "¡Has ganado!", con el color cambiando
+C 3400 Diez por tripulante y cien por Klimzon, menos 4300; ganando, 10000 por base que quede y diez por unidad de tiempo
+R 3410 cambia_de_color
+C 3410 Uno al azar
+B 3810 LOS RUIDOS
+R 3810 ruido_te_dan
+C 3810-3830 Un acorde
+R 3840 ruido_le_das
+C 3840-3860 Otro
+R 3870 ruido_explosion
+C 3870-3910 Y si es la nave, cambia de color
+R 3920 ruido_averia
+C 3920-3960 Solo ruido
+R 3970 ruido_parada
+C 3970-4010 Un tono que baja
+C 4250 Las ocho ordenes, que son tambien los ocho aparatos
+B 9000 PEDIR UN NUMERO
+C 9000 Espera a que suelte el boton
+C 9010 Donde se escribe
+C 9020 El numero, o "QUIT" si es negativo
+C 9021 El boton o RETURN: ese
+C 9022 Las cifras
+C 9023 El menos lo pone a cero; la Q, abandona
+C 9025 Con la palanca: arriba y abajo de uno en uno, cada vez mas deprisa; a los lados, de FP en FP
+C 9030 Entre -1 y el tope
+C 9040 Otra vez
+C 9045 Lo devuelve tambien como texto. Negativo es "r"
+B 20000 EL COMBATE
+C 20000 Otra pantalla, con dibujos
+C 20001 Empieza con la orden elegida
+C 20002 El letrero y el recuadro de las barras
+C 20012 "Energia", "escudo" y "fuerza"
+C 20030 El dibujo de un Klimzon, para DRAW
+C 20031 Las cuatro ordenes: torpedo, faser, mover y salir
+C 20040 La Enterprise
+C 20050 El reloj del rumbo
+C 20055 Su aguja
+C 20100 Los numeros y lo que hay en cada casilla
+C 20110 Donde se pinta
+C 20135 Una estrella
+C 20140 La base
+C 20150 Un Klimzon
+C 20190 La siguiente
+B 21000 LA VUELTA DEL COMBATE
+C 21000 La palanca se mira cada doce interrupciones; el boton, en cualquier momento
+C 21010 Mira una casilla y mueve a los Klimzon. Si no queda ninguno, fuera
+C 21020 Se acabo
+C 21045 Hasta que aprieten
+C 21047 ¿Esta averiado?
+C 21050 Lo que hayan elegido
+B 22000 EL TORPEDO
+C 22000 "No quedan torpedos"
+C 22010 Solo uno a la vez
+C 22020 Sale hacia donde marca el reloj
+C 22030 Los que quedan
+C 22040 Sigue el combate
+R 22100 mueve_el_torpedo
+C 22100 Un tercio de casilla cada vez
+C 22105 Lo pinta
+C 22107 Si se cruza con el de ellos, revientan los dos
+C 22110 ¿Ha llegado a algo?
+C 22120 A un Klimzon le quita 700; a una estrella o a una base las destruye
+R 22900 fuera_el_torpedo
+C 22900 Lo quita
+R 22993 quita_el_sprite_3
+C 22993 Seis entradas a la misma cuenta, segun que sprite haya que quitar
+R 22994 quita_el_sprite_4
+C 22994 El 4
+R 22995 quita_el_sprite_5
+C 22995 El 5
+C 22996 El 6
+R 22997 quita_el_sprite_7
+C 22997 El 7
+R 22998 quita_el_sprite_8
+C 22998 El 8
+C 22999 Lo saca de la pantalla
+B 23000 EL FASER
+C 23000 La fuerza se reparte entre todos los Klimzon del cuadrante
+C 23010 Uno a uno
+C 23020 El rayo
+C 23090 Lo borra
+C 23100 El siguiente
+B 25000 MOVERSE EN COMBATE
+C 25000 Hacia donde marca el reloj, de octavo en octavo de casilla
+C 25010 Mientras no se suelte el boton
+C 25022 Sin salirse
+C 25030 La pinta
+C 25033 ¿Hay algo delante?
+C 25035 Deja libre la casilla de antes
+C 25036 Y mientras, ellos siguen atacando
+C 25050 Ha parado
+C 25100 Embestir a un Klimzon lo destruye, y el escudo pierde la energia que el tuviera
+C 25200 "¡Peligro!": una estrella. Un paso atras
+C 25300 "Llega a la base"
+B 28000 DESTRUIR UNA ESTRELLA O UNA BASE
+R 28000 destruye_estrella
+C 28000 La que alcanza tu torpedo
+R 28005 destruye_estrella_2
+C 28005 La que alcanza el suyo
+C 28010 Una estrella menos
+C 28020 "Destruida"
+R 28100 destruye_base
+C 28100-28104 La que alcanza tu torpedo
+R 28105 destruye_base_2
+C 28105 La que alcanza el suyo
+C 28110 Una base menos
+B 29000 SALIR DEL COMBATE
+C 29000 No se puede con un torpedo en el aire, ni a los tres decimas de tiempo si quedan Klimzon
+C 29010 Vuelta al puente
+R 29100 pinta_las_barras
+C 29100 Sin que la palanca moleste
+R 29101 pinta_dos_barras
+C 29101 Energia y escudo
+C 29120 La fuerza del faser y la regla
+R 29200 prepara_el_reloj
+C 29200-29220 Treinta y dos direcciones
+R 29250 pinta_el_reloj
+C 29250-29270 Dieciseis rayas, una larga y otra corta
+R 29300 mira_la_palanca
+C 29300 Quieta
+C 29302 Con el faser, cambia la fuerza
+R 29303 gira_la_aguja
+C 29303 Borra la de antes
+C 29305 11,25 grados
+C 29306 Entre 0 y 360
+R 29310 pinta_la_aguja
+C 29310 La nueva
+C 29350 De cien en cien
+C 29365 Cien como poco
+C 29366 Y siempre cien menos de lo que haya
+C 29370 Listo
+R 29400 dibuja_klimzon
+C 29400 Con DRAW, y lo rellena
+R 29490 espera
+C 29490 Mil vueltas
+R 29500 da_a_un_klimzon
+C 29500 El que toca
+R 29501 da_a_un_klimzon_2
+C 29501 El que alcanza un torpedo suyo
+R 29505 dano_a_un_klimzon
+C 29505 El ruido y el destello
+C 29510 Le quita la energia. Sin ella, uno menos
+C 29520 Lo dice
+R 29550 destello
+C 29550 Treinta colores al azar
+R 29600 cada_doce_interrupciones
+C 29600 Arriba y abajo cambian de orden
+C 29611 Tu torpedo
+C 29612 El suyo
+C 29615 La marca de la orden
+R 29700 borra_una_casilla
+C 29700 Con el color del fondo
+R 29800 clic
+C 29800-29810 Un ruidito
+R 29899 han_apretado
+C 29899 El boton
+C 29900 Un ruidito
+R 29990 a_un_punto
+C 29990 Mueve el cursor de los graficos sin pintar nada
+R 29995 mensaje
+C 29995 Que nadie moleste
+R 29996 mensaje_sin_parar
+C 29996-29997 En la linea de abajo
+C 29998 Sigue la palanca
+R 29999 nada
+C 29999 Nada
+B 30000 LOS KLIMZON ATACAN
+R 30000 una_casilla
+C 30000-30002 Si la nave se mueve, los torpedos los mueve esto
+C 30100 Mira una casilla cada vez. Al acabar las 64, una decima de tiempo
+C 30110 Si no hay Klimzon, nada
+C 30115 Te dispara de un cuarto a un decimo de su energia, y la pierde. Si le queda poca, tira un torpedo
+C 30120 El rayo
+C 30130 "Te ha dado"
+C 30150 Lo borra
+C 30160 Las barras
+C 31000 Solo uno a la vez
+C 31020 Sale hacia la nave
+R 31100 mueve_el_suyo
+C 31100 Un sexto de casilla
+C 31105 Lo pinta
+C 31106 ¿Te ha dado?
+C 31110 ¿Ha dado a otra cosa?
+C 31120 En que casilla
+C 31130 Tambien se dan entre ellos
+R 31900 fuera_el_suyo
+C 31900 Lo quita
+R 31910 te_da_su_torpedo
+C 31910 700
+R 31950 quita_escudo
+C 31950 Lo que no aguante el escudo lo paga la nave
+C 31960 "Sin escudo": mueren hasta veinte, y cuatro de cada cinco veces se averia algo
+R 40200 carga_sprites
+C 40200-40210 Los seis, de BF00
+B 45000 LA PRESENTACION
+C 45000 La pantalla
+C 45010 El espacio o los dos joysticks, a empezar
+C 45020 Doscientas cincuenta estrellas
+C 45040 El titulo, cuatro veces, cada vez mas pequeño y de otro color
+C 45050 Los trazos
+C 45060 255, otro trazo; 254, el final
+C 45070 Una linea
+C 45100 La capa siguiente
+C 45110 "Pulse un boton o el espacio", y el copyright
+C 45111 Los sprites
+C 45112 El bajo
+C 45113 Las tres voces, de los DATA del final
+C 45114 La Enterprise y el Klimzon entran por la derecha
+C 45115 Un punto
+C 45116 "Base", "Enterprise" y "Klimzon"
+C 45117 Un torpedo, y la nave destella
+C 45118 Y otra vez
+C 45120-45130 S y T
+C 45140 A
+C 45150 R
+C 45160 C, O y M
+C 45170 La otra M
+C 45180 A
+C 45190 N
+C 45200 D
+R 46000 con_joystick_2
+C 46000 Suma dos
+R 46010 con_joystick_1
+C 46010 Suma uno
+R 46020 empieza
+C 46020 Con lo que haya apretado
+C 48000 Si algo falla, sigue en el puente de mando
+C 48010 Sin dar mas explicaciones
+C 49990 La melodia, a tres voces y dos trozos
+V A un numero al azar, un angulo o lo que se mueve de lado
+V A$ un mensaje, una melodia, o "r" si se ha abandonado
+V AD por donde van los sprites en la ROM
+V AS# no es una variable: es el AS de OPEN
+V B cuantos van, o lo que se mueve de alto
+V B$ la segunda voz
+V B1 sin uso: se pone a cero
+V BA las bases que quedan
+V BF no es una variable: el relleno de LINE
+V C la orden elegida
+V C$ los nombres de las ocho ordenes; y una tecla
+V C1$ un trozo de musica
+V CN% el color del torpedo
+V D$ " DESTROYED!"
+V D1% quien dispara: columna
+V D2% quien dispara: linea
+V D3% donde da el rayo: x
+V D4% donde da el rayo: y
+V DR$ el dibujo de un Klimzon
+V DX% que casilla ataca: linea
+V DY% que casilla ataca: columna
+V E la energia
+V E$ "ENTERPRISE"
+V E0 el tanto por ciento del escudo
+V E1 el escudo
+V EA lo que se mueve la nave de alto
+V EB lo que se mueve de lado; en el titulo, una linea
+V ET una marca de la regla
+V EX el ancho de las letras del titulo
+V EX% la nave en la pantalla: x
+V EY el alto de las letras del titulo
+V EY% la nave en la pantalla: y
+V F para contar
+V F0 la orden que se ha confirmado
+V F3 si la nave se esta moviendo
+V FC la orden del combate; y la tabla, hacia donde apunta cada una
+V FP de cuanto en cuanto salta el numero que se pide
+V FT cual de los dos dibujos del torpedo suyo
+V FX la casilla que toca: linea
+V FY y columna
+V G$ un trozo de musica
+V G1$ un trozo de musica
+V H las estrellas de este cuadrante
+V H1 las bases de este cuadrante
+V I los torpedos
+V IS si aun no han apretado
+V JA lo que avanza el torpedo de lado
+V JB y de alto
+V JF% si hay un torpedo tuyo en el aire
+V JO% hacia donde va
+V JX donde esta el torpedo: linea
+V JY y columna
+V K los Klimzon que faltan por colocar
+V KK cuantos habia al empezar
+V KL los Klimzon que quedan
+V KL$ "KLIMZON"
+V KM% para contar
+V L la galaxia: 8 x 8 cuadrantes; y un cuadrante o una columna
+V L% un cuadrante
+V LM el cuadrante adonde se va un Klimzon
+V LN en que linea va la lista
+V M la tripulacion
+V M0 los que mueren
+V MD si se esta en combate
+V MP sin uso: se pone a cero
+V N donde se paran las naves de la portada
+V N% para contar
+V O el rumbo, en grados
+V OM% adonde se mueve un Klimzon: linea
+V OX% la punta de la aguja: x; y la tabla, las treinta y dos
+V OY% la punta de la aguja: y; y la tabla
+V P la fuerza del faser
+V P1 lo que le toca a cada Klimzon
+V P1$ la primera voz
+V P2 lo que le quita un golpe
+V P2$ la segunda voz
+V P3$ la tercera
+V PC la palanca
+V PI cuanto cambia el numero cada vez
+V PK la cifra que se ha tecleado
+V PK$ la tecla
+V PM el tope del numero que se pide
+V PM% adonde se mueve un Klimzon: columna
+V PN el numero que se pide
+V PS la palanca, al pedir un numero
+V PT para contar
+V PW si ya se ha tecleado alguna cifra
+V PX donde se escribe el numero: columna
+V PY y linea
+V Q hasta cuando dura la averia de cada aparato
+V QX el seno de cada direccion del reloj
+V QY y el coseno
+V R una columna
+V R% una columna
+V R1 una columna
+V R2 lo que dura una averia
+V RM una columna, para un Klimzon
+V RN hasta que numero se sortea
+V S las 8 x 8 casillas del cuadrante; y una linea
+V S$ los seis sprites; y un texto de paso
+V S1 los Klimzon, o la fuerza de un golpe
+V S2 las bases
+V S3 las estrellas
+V SD si el sensor corto esta averiado
+V SE la velocidad de curvatura
+V SK con que se juega: 0, el teclado; 1 y 2, los joysticks
+V SM la energia del Klimzon que se mueve
+V SN que sprite quitar
+V SO para contar
+V ST la palanca; y un tono que no llega a usarse
+V ST% la palanca
+V T para contar, una linea o una distancia
+V T$ lo que se teclea, y el tempo de una musica
+V T% una linea
+V T1 para contar
+V T2 el aparato que se averia
+V TM una linea, para un Klimzon
+V TS para contar
+V UA lo que avanza su torpedo de lado
+V UB y de alto
+V UF% si hay un torpedo suyo en el aire
+V US lo que se ha tocado; y si no hay que parar la palanca
+V UX donde esta su torpedo: linea
+V UY y columna
+V V los Klimzon de este cuadrante
+V VV cuantos habia al entrar en combate
+V W el tiempo que queda; y la tabla, la temperatura de cada aparato
+V W0 cuando vuelven a atacar los Klimzon
+V X la casilla de la nave: linea
+V X$ un trozo del bajo
+V X0% la casilla de antes: linea
+V XP donde se escribe: x
+V XX el cuadrante de la nave: linea
+V Y la casilla de la nave: columna
+V Y$ un trozo del bajo
+V Y0% la casilla de antes: columna
+V YP donde se escribe: y
+V YY el cuadrante de la nave: columna
+V Z para contar
+V Z1 lo que queda de viaje
+V Z2 el rumbo, guardado
+V ZO para contar
+V ER no es una variable: es el centro de INTERVAL, que el BASIC guarda como INT, ER y VAL
